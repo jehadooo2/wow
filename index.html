@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألعاب تفاعلية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="brand">ألعاب ممتعة</div>
+            <div class="nav">
+                <button data-goto="home" class="btn sm">الرئيسية</button>
+                <button data-goto="game1" class="btn sm">لعبة 1</button>
+                <button data-goto="game2" class="btn sm">لعبة 2</button>
+                <button data-goto="game3" class="btn sm">لعبة 3</button>
+                <button data-goto="game4" class="btn sm">لعبة 4</button>
+            </div>
+        </div>
+
+        <!-- Home -->
+        <section id="home" class="section">
+            <h1>مرحباً 👋</h1>
+            <p class="muted">اختر لعبة من الأعلى. كل لعبة مصممة بتنسيق أنيق وتجربة سلسة.</p>
+            <ul class="features">
+                <li>Enter لإدخال الأسماء والإجابات</li>
+                <li>تايمرات واضحة وتصميم مريح</li>
+                <li>لوحات نقاط ونتيجة نهائية</li>
+            </ul>
+        </section>
+
+        <!-- Game 1 -->
+        <section id="game1" class="section hidden">
+            <div class="heading">
+                <h2>لعبة 1 — تناوب الكلمات</h2>
+                <div class="row gap">
+                    <button id="g1-choose-2" class="btn sm">2 لاعبين</button>
+                    <button id="g1-choose-3" class="btn sm">3 لاعبين</button>
+                    <button id="g1-choose-4" class="btn sm">4 لاعبين</button>
+                    <button id="g1-reset" class="btn ghost sm">إعادة</button>
+                </div>
+            </div>
+            <div id="g1-setup" class="card">
+                <h3 class="subttl">أسماء اللاعبين</h3>
+                <div id="g1-name-fields" class="row wrap"></div>
+                <div class="row gap">
+                    <button id="g1-start" class="btn">ابدأ</button>
+                </div>
+                <p class="hint">تقدر تضغط Enter في أي خانة لبدء اللعبة.</p>
+            </div>
+            <div id="g1-play" class="card hidden">
+                <div class="row space">
+                    <div><b>المرحلة:</b> <span id="g1-phase">—</span></div>
+                    <div><b>الدور:</b> <span id="g1-turn">—</span></div>
+                    <div class="timer" id="g1-timer" hidden>05:00</div>
+                    <div class="row gap">
+                        <button id="g1-end-now" class="btn ghost sm">إنهاء الآن</button>
+                    </div>
+                </div>
+                <table id="g1-board" class="board"></table>
+                <div class="row center gap mt8">
+                    <input id="g1-input" type="text" class="input" placeholder="اكتب الكلمة ثم Enter"/>
+                    <button id="g1-submit" class="btn sm">إدخال</button>
+                </div>
+                <div id="g1-msg" class="msg"></div>
+                <div class="scores">
+                    <h4 class="subttl">النتائج</h4>
+                    <div id="g1-scores" class="score-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game 2 -->
+        <section id="game2" class="section hidden">
+            <div class="heading">
+                <h2>لعبة 2 — فئات وأسئلة</h2>
+                <button id="g2-reset" class="btn ghost sm">إعادة</button>
+            </div>
+            <div id="g2-setup" class="card">
+                <h3 class="subttl">أسماء اللاعبين (3 فقط)</h3>
+                <div id="g2-name-fields" class="row wrap"></div>
+                <button id="g2-start" class="btn">ابدأ</button>
+                <p class="hint">اضغط Enter في أي خانة لبدء اللعبة.</p>
+            </div>
+            <div id="g2-play" class="card hidden">
+                <div class="row space">
+                    <div class="row gap">
+                        <div class="badge">اختر سؤالاً لبدء المؤقت</div>
+                    </div>
+                    <div id="g2-timer" class="timer" hidden>00:30</div>
+                    <div class="row gap">
+                        <button id="g2-pause" class="btn ghost sm" disabled>إيقاف</button>
+                        <button id="g2-resume" class="btn ghost sm" disabled>استئناف</button>
+                    </div>
+                </div>
+                <div id="g2-board" class="cat-grid"></div>
+                <div class="row center gap mt8">
+                    <div id="g2-players" class="radio-row"></div>
+                    <button id="g2-award" class="btn" disabled>احتساب النقاط</button>
+                </div>
+                <div class="scores mt8">
+                    <h4 class="subttl">النتائج</h4>
+                    <div id="g2-scores" class="score-grid"></div>
+                    <div id="g2-finish" class="msg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game 3 -->
+        <section id="game3" class="section hidden">
+            <div class="heading">
+                <h2>لعبة 3 — شبكة كلمات بسيطة</h2>
+                <div class="row gap">
+                    <button id="g3-refresh" class="btn sm">تحديث الكلمات</button>
+                </div>
+            </div>
+            <div class="card">
+                <div id="g3-grid" class="memory-grid"></div>
+                <p class="hint">اضغط على أي خلية لتغيير لونها.</p>
+            </div>
+        </section>
+
+        <!-- Game 4 -->
+        <section id="game4" class="section hidden">
+            <div class="heading">
+                <h2>لعبة 4 — تذكّر الكلمات</h2>
+                <div class="row gap">
+                    <button id="g4-start" class="btn">ابدأ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="row space">
+                    <div class="badge">عرض الكلمات: <span id="g4-phase">—</span></div>
+                    <div id="g4-timer" class="timer" hidden>00:30</div>
+                </div>
+                <div id="g4-grid" class="memory-grid"></div>
+                <div id="g4-input-row" class="row center gap mt8 hidden">
+                    <input id="g4-input" class="input" type="text" placeholder="اكتب كلمة ثم Enter"/>
+                    <button id="g4-submit" class="btn sm">تأكيد</button>
+                </div>
+                <div id="g4-msg" class="msg"></div>
+                <div id="g4-score" class="badge mt8"></div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
